@@ -665,7 +665,7 @@ dialog.prizeScene::backdrop{background:#062b3f8c;backdrop-filter:blur(9px)}
 .awardCard .paper,.awardCard .prizeBack{backface-visibility:hidden;animation:turnPrize .72s cubic-bezier(.2,.62,.26,1) calc(var(--i)*.16s) both}
 .awardCard .prizeBack{--from:0deg;--to:180deg;transform:rotateY(180deg)}
 .awardCard .paper{--from:-180deg;--to:0deg;box-shadow:0 3px #ead0a3,0 10px 22px #001c32a3,0 0 32px #ffdf8738}
-.awardCard b{position:absolute;top:calc(100% + .65em);left:50%;translate:-50% 0;white-space:nowrap;color:var(--gold);font-size:clamp(14px,2.6dvh,27px);animation:showTag .28s ease calc(.38s + var(--i)*.16s) both}
+.awardCard b{position:absolute;top:calc(100% + .65em);left:50%;translate:-50% 0;white-space:nowrap;color:var(--gold);font-size:clamp(14px,min(2.6dvh,calc(var(--cw)*.18)),27px);animation:showTag .28s ease calc(.38s + var(--i)*.16s) both}
 .awardFoot{align-self:start;margin-top:clamp(3.5em,10dvh,6em)}
 .awardFoot p{margin:0 0 .75em}
 @keyframes turnPrize{
