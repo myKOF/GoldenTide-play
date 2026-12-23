@@ -1638,6 +1638,12 @@ main:has(.lessonGuide)~#toast{bottom:22%}
  }
  /* A very short phone can scroll the whole hand without covering the last suit. */
  .controls:has(.lessonSlot){position:relative;bottom:auto}
+ @media(max-height:740px){
+  body:has(.battle .lessonSlot):not(:has(#npcScene)) #gear{
+   top:auto;bottom:max(10px,env(safe-area-inset-bottom));right:auto;left:max(10px,env(safe-area-inset-left))
+  }
+  .battle:has(.lessonSlot) .score{margin-right:0}
+ }
 }
 @media(max-width:780px){
  .controls .lessonSlot{grid-area:1/2;white-space:pre-line}
