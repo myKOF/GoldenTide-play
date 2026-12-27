@@ -3259,7 +3259,7 @@ dialog:has(#album) .body{padding:.82em 1.05em}
 }
 
 /* Daily rewards and the separate wallet ledger. */
-#dialog:has(#dailySupply){width:min(94vw,54em);max-height:94dvh}
+#dialog:has(#dailySupply){width:min(96vw,58em);max-height:94dvh;overflow:auto}
 #dialog:has(#dailySupply)>.body{padding:1em}
 #dailySupply,.walletFacts{font-variant-numeric:tabular-nums}
 .supplyLog{display:grid;gap:.18em}
@@ -3269,15 +3269,15 @@ dialog:has(#album) .body{padding:.82em 1.05em}
 .supplyLog time{font-weight:700;margin-top:.35em}
 .supplyLog time:before{content:"";display:inline-block;width:.85em;aspect-ratio:1;vertical-align:-.12em;margin-right:.34em;border:1.5px solid;border-radius:50%;
  background:linear-gradient(currentColor,currentColor) center 24%/1.5px 40% no-repeat,linear-gradient(currentColor,currentColor) 74% center/37% 1.5px no-repeat}
-.supplyGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8em;margin:.95em 0}
+.supplyGrid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(5px,1.4vw,.85em);margin:.95em 0}
 .bounty{
- display:grid;justify-items:center;gap:.46em;text-align:center;color:#fff4cd;
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto auto auto;place-items:center;gap:.46em;text-align:center;color:#fff4cd;
  background:radial-gradient(ellipse at 50% 44%,#48b9a5,#0c7575 41%,transparent 73%),linear-gradient(145deg,#146475,#0e344f);
  border:1px solid #0e3f51;border-radius:.68em;box-shadow:var(--rim);padding:.95em .7em 1.1em
 }
-.bounty h3{margin:0;font:700 1.12em/1.36 var(--ser);color:#fffae8;letter-spacing:.04em}
+.bounty h3{margin:0;font:700 1.12em/1.36 var(--ser);color:#fffae8;letter-spacing:.04em;text-wrap:balance;word-break:keep-all}
 .bounty h3:before,.bounty h3:after{content:"✦";font-size:.7em;color:#ffe39b;margin-inline:.4em}
-.bounty .supplyArt{width:min(75%,14vh,7.25em);filter:drop-shadow(0 .32em .24em #08203677)}
+.bounty .supplyArt{width:min(84%,14dvh,7.25em);filter:drop-shadow(0 .32em .24em #08203677)}
 .bounty b{font:700 1.76em/1.15 Georgia;color:#ffdc89;text-shadow:0 2px #0e3346}
 .bounty [data-cmd=worldShop]{background:#d0efea;border-color:#a9dbd3;color:#15455a}
 .bounty button{width:100%;padding:.42em .12em}
@@ -3297,50 +3297,59 @@ dialog:has(#album) .body{padding:.82em 1.05em}
 .entryRow{display:grid;grid-template-columns:4em 1fr auto;align-items:center;gap:.5em;padding:.5em 0;border-bottom:1px dashed #c4ac7e;font-size:.94em}
 .entryRow strong{max-width:8em;text-align:right;color:#73502c}
 .walletFacts details{border-bottom:1px solid #c4ac7e6b}
+@media(min-width:600px){
+ .supplyLog{grid-template-columns:max-content 1fr;align-items:center;column-gap:1.5em}
+ .supplyLog time{grid-column:2;grid-row:1/3;justify-self:start;margin:0;border-left:1px solid #bd9e69;padding:.45em 1.5em}
+}
 @media(max-width:920px){
  .bounty h3:before,.bounty h3:after{display:none}
-}
-@media(max-width:740px){
- #dialog:has(#dailySupply){width:min(94vw,32em)}
- .supplyGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .bounty .supplyArt{width:min(68%,11dvh,6em)}
 }
 @media(max-width:600px),(max-height:590px){
  #dialog.portPanel>.dhead{padding-block:.52em;font-size:.94em}
  .portPanel>.dhead h2{letter-spacing:.04em}
  #dialog.portPanel>.dhead [data-cmd=close]{min-width:32px}
  .portPanel .portCrest{width:1.42em}
+ .supplyLog.coast,.practiceIntro.coast,.handbookIntro.coast{background-image:linear-gradient(90deg,#fff9e8 0%,#fff9e8e8 45%,#fff9e800 88%),var(--coast)}
+}
+@media(max-width:760px),(max-height:655px){
  #dialog:has(#dailySupply)>.body{padding:.78em}
- .supplyGrid{gap:.65em;margin:.75em 0}
- .bounty{padding:.62em .55em .8em;gap:.25em}
+ .supplyGrid{margin:.75em 0}
+ .bounty{padding:.72em .45em .84em;gap:.3em}
  .bounty h3{font-size:1.06em}
  .bounty b{font-size:1.52em}
- .supplyLog.coast,.practiceIntro.coast,.handbookIntro.coast{background-image:linear-gradient(90deg,#fff9e8 0%,#fff9e8e8 45%,#fff9e800 88%),var(--coast)}
+}
+@media(max-width:560px){
+ #dialog:has(#dailySupply)>.body{padding:.72em .48em}
  .supplyLog time{margin-top:.2em}
+ .bounty{padding:.72em .32em .65em;gap:.45em}
+ .bounty h3{font-size:clamp(13px,3.6vw,16px);letter-spacing:0}
+ .bounty .supplyArt{width:min(100%,6.5em)}
+ .bounty b{font-size:clamp(15px,4.75vw,22px);white-space:nowrap}
+ .bounty button{font-size:clamp(12px,3.5vw,15px);min-height:42px;padding-inline:0}
+}
+@media(max-width:530px){
+ .bounty h3{max-width:4.1em}
 }
 @media(max-width:390px){
  .entryRow{font-size:.85em}
  .portPanel:has(.tradeTabs,#registration,#newprofile,.medalTotal) .portCrest{display:none}
  .portPanel>.dhead .medalTotal{font-size:.6em}
 }
-@media(max-height:700px) and (max-width:740px){
- .bounty{grid-template-columns:40% 1fr;align-items:center;padding:.52em .45em .68em;gap:.22em}
- .bounty h3,.bounty button{grid-column:1/-1}
- .bounty .supplyArt{width:min(100%,4em)}
- .bounty b{font-size:1.28em}
-}
 @media(max-height:560px) and (orientation:landscape){
- #dialog:has(#dailySupply){width:min(94vw,54em);font-size:clamp(12px,2vw,15px)}
- .supplyGrid{grid-template-columns:repeat(4,minmax(0,1fr));margin:.52em 0;gap:.45em}
+ #dialog:has(#dailySupply){font-size:clamp(12px,min(2.3vw,3.35dvh),15px)}
+ #dialog:has(#dailySupply)>.body{padding:.52em .72em}
+ .supplyGrid{margin:.55em 0}
  .bounty{gap:.16em;padding:.44em .35em .6em}
- .bounty .supplyArt{width:min(15dvh,90%)}
- .bounty h3{font-size:1em}
- .supplyLog.coast{display:flex;align-items:center;flex-wrap:wrap;gap:.6em}
- .supplyLog time{margin:0 0 0 auto;background:#fff9e8db;border-radius:.3em;padding:.1em .35em}
+ .bounty .supplyArt{width:min(13dvh,90%)}
+ .bounty h3{font-size:1em;max-width:none}
+ .bounty b{font-size:1.48em}
+ .bounty button{font-size:1em;min-height:0}
+ .supplyLog.coast{display:flex;align-items:center;flex-wrap:wrap;gap:.6em;padding:.48em .65em}
+ .supplyLog time{margin:0 0 0 auto;background:#fff9e8db;border:0;border-radius:.3em;padding:.1em .35em}
  .reliefRow{gap:.45em;padding:.36em .6em}
+ .reliefRow>div{display:flex;flex-wrap:wrap;align-items:center;gap:.1em .8em}
  .reliefRow .supplyArt{width:2.5em}
  .reliefRow button{padding:.32em .54em}
- .supplyLog.coast{padding:.48em .65em}
  .supplyNext{margin-top:.3em}
 }
 @media(max-height:550px){
