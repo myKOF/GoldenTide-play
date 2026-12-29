@@ -4199,6 +4199,8 @@ body:has(.titlePort) #gear:before {
   #main .worldTables .tableName {font-size:12.4cqi;letter-spacing:.07em}
   #main .worldTables .tableName:before,#main .worldTables .tableName:after {display:none}
   #main .worldTables b {font-size:16.3cqi}
+  /* Match the height of the gold amounts while keeping the same line box. */
+  #main .worldTables .practiceTable b {font-size:12cqi;line-height:calc(16.3cqi * 1.16)}
   #main .worldTables small {
     font:500 max(13px,8.25cqi)/1.38 var(--type);margin:1.8cqi 0 3.2cqi
   }
