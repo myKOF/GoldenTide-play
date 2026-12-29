@@ -2912,13 +2912,12 @@ dialog:has(#rankBoard) .body{padding:1em}
 .npcFace[data-figure="17"]{--face:60%}.npcFace[data-figure="20"]{--face:35%}
 .npcFace[data-figure="21"]{--face:52%}.npcFace[data-figure="23"]{--face:31%}
 .npcFace[data-figure="33"]{--face:24%}.npcFace[data-figure="34"]{--face:52%}
-/* A resident considers the bet from behind their own side of the table. */
-.thinking:has(.npcSailor){position:relative;mix-blend-mode:normal;animation:none}
-.thinking .npcSailor{
- position:absolute;left:50%;bottom:-.4em;width:auto;height:calc(var(--size)*1.56);translate:-50% 0;transform-origin:50% 100%;
- mask-image:linear-gradient(#000 84%,transparent);filter:drop-shadow(0 3px 3px #1d3b4f4d);animation:ponder 3.4s ease-in-out infinite alternate
+/* Keep the waiting portrait still without changing the matchmaking wheel. */
+.pendingSide .thinking{position:relative;mix-blend-mode:normal;animation:none}
+.pendingSide .npcSailor{
+ position:absolute;left:50%;bottom:-.4em;width:auto;height:calc(var(--size)*1.56);translate:-50% 0;
+ mask-image:linear-gradient(#000 84%,transparent);filter:drop-shadow(0 3px 3px #1d3b4f4d);animation:none
 }
-@keyframes ponder{from{transform:rotate(-1.1deg)}45%{transform:rotate(.5deg) translateY(-.6%)}to{transform:rotate(1.3deg)}}
 
 /* The face-off, All in and match result. */
 .versusStage{
@@ -4766,7 +4765,12 @@ body:has(#main :is(.battle,.outcome,.callPrompt)) {
   .battle .lessonGuide,.outcome .lessonGuide {color:#193347}
   .pendingSide.mine h2 {color:#9affe0}
   .pendingSide.theirs h2 {color:#ffb398}
-  .pendingSide .thinking {mix-blend-mode:normal}
+  .pendingSide .thinking:has(> .paint) {
+    border-radius:50%;border:clamp(2px,var(--size) * .025,4px) solid transparent;
+    padding:clamp(2px,var(--size) * .02,3px);
+    background:var(--panel) padding-box,var(--rim) border-box;
+    box-shadow:0 0 0 1px #613612,0 .22em .5em #010d0a99,inset 0 0 0 1px #8b5d29
+  }
   .roundBet,.roundBet strong {color:var(--brass)}
   .roundBet:before,.outcome:before {display:none}
   .outcome .reveal>b,.outcome[data-showdown]:not(.decided) h1:after {color:#ffdf96;text-shadow:0 2px 4px #040f19}
