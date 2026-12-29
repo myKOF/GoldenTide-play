@@ -3590,7 +3590,7 @@ dialog:has(#album) .body{padding:.82em 1.05em}
  .bounty button{font-size:clamp(12px,3.5vw,15px);min-height:42px;padding-inline:0}
 }
 @media(max-width:530px){
- .bounty h3{max-width:4.1em}
+ .bounty h3{max-width:4.4em}
 }
 @media(max-width:390px){
  .entryRow{font-size:.85em}
@@ -4112,6 +4112,7 @@ body:has(.titlePort) #gear:before {
 #main .worldPort :is(.worldDock,.worldFunds,.worldPlay) button:enabled:hover,
 #main .worldPort :is(.routeBack,.goldPanel):enabled:hover {filter:brightness(1.2);box-shadow:inset 0 0 0 1px #ffd489}
 #main .worldDock button:enabled:hover {background:#26614b}
+#main .worldPort .worldDock button:is([data-cmd=album],[data-cmd=store]):hover {filter:none}
 #main .worldFoot,#main .worldFoot .rateHint {color:#f7db9e}
 #main .worldPort #matchStatus {text-shadow:0 1px 3px #00100a}
 
