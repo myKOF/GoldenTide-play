@@ -130,7 +130,22 @@
 input:read-write,textarea:read-write{-webkit-user-select:text;user-select:text;caret-color:auto}
 input[readonly]{pointer-events:none}
 html{overscroll-behavior:none;touch-action:pan-x pan-y}
-:root{--ink:#183c36;--dim:#486056;--blue:#095c51;--line:#c3af84;--coral:#a82c28;--paper:#fff9e9;--ser:var(--type,Georgia,"Microsoft JhengHei",serif);--font:"Segoe UI","Microsoft JhengHei",sans-serif;--cw:120px;--noise:none;--shade:1px 5px 10px #15395445}
+/* Only Chinese text and punctuation use the local face. Leave Latin, digits and card symbols alone. */
+@font-face{
+ font-family:"Sailor Han";
+ src:local("Source Han Sans TW"),local("思源黑體 TW"),local("SourceHanSansTW-Regular"),local("Source Han Sans TW VF"),
+     local("Source Han Sans TC"),local("思源黑體"),local("SourceHanSansTC-Regular"),local("Source Han Sans TC VF"),
+     local("Source Han Sans"),local("SourceHanSans-Regular"),local("Noto Sans TC"),local("Noto Sans CJK TC"),
+     local("PingFang TC");
+ font-weight:100 900;
+ unicode-range:U+2E80-2FDF,U+3000-303F,U+3100-312F,U+31A0-31BF,U+31C0-31EF,U+3400-4DBF,U+4E00-9FFF,U+F900-FAFF,U+FE10-FE1F,U+FE30-FE4F,U+FF01-FF0F,U+FF1A-FF20,U+FF3B-FF40,U+FF5B-FF65,U+20000-323AF;
+}
+:root{
+ --type:Georgia,"Sailor Han","Microsoft JhengHei",serif;
+ --ser:var(--type);
+ --font:"Segoe UI","Sailor Han","Microsoft JhengHei",sans-serif;
+ --ink:#183c36;--dim:#486056;--blue:#095c51;--line:#c3af84;--coral:#a82c28;--paper:#fff9e9;--cw:120px;--noise:none;--shade:1px 5px 10px #15395445
+}
 html,body{margin:0;min-height:100%;color:var(--ink);font:16px/1.52 var(--font)}
 body{isolation:isolate;overflow-x:hidden}
 #bay{position:fixed;inset:0;z-index:-2;pointer-events:none;background:#b5e5ef}
@@ -376,7 +391,7 @@ dialog:has(#registration) h2 .paint{width:1.6em}
 .rankLine{display:flex;align-items:center;gap:.5em .85em;flex-wrap:wrap}
 .rankLine{font-size:.86em;color:#476276;font-variant-numeric:tabular-nums}
 .netWaiting .rankLine{justify-content:center}
-.rankBadge{display:inline-block;background:#194e61;color:#fff2c2;border-radius:4px 7px;padding:.22em .56em;font:bold .94em Georgia,serif;letter-spacing:.04em;white-space:nowrap}
+.rankBadge{display:inline-block;background:#194e61;color:#fff2c2;border-radius:4px 7px;padding:.22em .56em;font:bold .94em var(--type);letter-spacing:.04em;white-space:nowrap}
 .rankLine strong,.score .rankCap{color:#8b481f}
 .series{justify-content:center;margin:1em auto 0}
 .rankRates{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;font-size:.92em}
@@ -391,7 +406,7 @@ dialog:has(#registration) h2 .paint{width:1.6em}
 .storyShop b{font-size:1.13em;letter-spacing:.06em}
 .storyShop span{font-size:.89em}
 .outcome .lossBonus{font-size:.9em;color:#22615e}
-.versus{text-align:center;letter-spacing:.21em;font:bold italic .84em Georgia;color:#bb4f35;margin:.47em}
+.versus{text-align:center;letter-spacing:.21em;font:bold italic .84em var(--type);color:#bb4f35;margin:.47em}
 .fine,.note{color:var(--dim);font-size:.85em}.fine{text-align:center;margin-top:.85em}
 .subline{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.6em;font-size:.88em}
 .subline .link:first-child{justify-self:start}
@@ -630,7 +645,7 @@ button.extend{border-radius:.45em;font-size:.82em;color:#105989;background:#f3fb
  color:#c82d21;pointer-events:none;transform-origin:left bottom
 }
 .roundStamp>g{transform-origin:center;rotate:11deg}
-.roundStamp text{font:700 58px/1 "DFKai-SB","BiauKai","KaiTi",serif}
+.roundStamp text{font:700 58px/1 var(--type)}
 .mine .roundStamp{right:.35em;transform-origin:right bottom}
 .mine .roundStamp>g{rotate:-11deg}
 .theirs .roundStamp{left:.35em}
@@ -1026,7 +1041,7 @@ dialog:has(.gameMenu,.mixer) .body{padding-block:1.15em}
 .medallion{display:block;position:relative;width:3.65em;aspect-ratio:1;flex:none;filter:grayscale(1) opacity(.68)}
 .medallion .divisionEmblem{display:block;width:100%}
 .medallion i{display:block;width:100%;height:100%;background-repeat:no-repeat;background-size:500% 400%;border-radius:50%;box-shadow:0 2px 4px #2c180f38}
-.medallion em{position:absolute;bottom:-.26em;left:50%;transform:translateX(-50%);min-width:2.6em;padding:.08em .45em;text-align:center;border-radius:1em;color:#fff4be;background:#153f59;border:1px solid #dbac59;font:700 .72em/1.2 Georgia,serif;white-space:nowrap}
+.medallion em{position:absolute;bottom:-.26em;left:50%;transform:translateX(-50%);min-width:2.6em;padding:.08em .45em;text-align:center;border-radius:1em;color:#fff4be;background:#153f59;border:1px solid #dbac59;font:700 .72em/1.2 var(--type);white-space:nowrap}
 .earned .medallion{filter:none}
 .special .medallion{width:5em}
 .dragonSuits{display:flex;align-items:center;gap:.3em;margin:.45em 0;font-size:.85em;font-weight:600}
@@ -2452,7 +2467,7 @@ dialog:has(#vault) .body{padding:.85em 1.15em}
 .worldTitle:before,.worldTitle:after{content:"✦";color:var(--brass);position:absolute;top:50%;translate:0 -50%;font-size:1.2em}
 .worldTitle:before{left:.7em}.worldTitle:after{right:.7em}
 .worldTitle h1{display:block;font-size:1.64em;white-space:nowrap;letter-spacing:.11em;margin:0;text-shadow:0 2px #0b2638}
-.worldTitle span{display:block;font:bold .65em Georgia,serif;letter-spacing:.14em;color:#ffda92}
+.worldTitle span{display:block;font:bold .65em var(--type);letter-spacing:.14em;color:#ffda92}
 .worldFunds{display:flex;justify-self:end;align-items:center;gap:.65em;margin-right:max(60px,3.65em);font-weight:bold;white-space:nowrap}
 .worldFunds>*{display:flex;align-items:center;gap:.4em;padding:.4em .84em;min-height:3em;line-height:1.15}
 .worldFunds [data-cmd=wallet]{font-variant-numeric:tabular-nums;color:#79411a}
@@ -2501,7 +2516,7 @@ dialog:has(#vault) .body{padding:.85em 1.15em}
 .worldTables .locked .tableSeal{filter:saturate(.63)}
 .tableName{font:700 13cqi/1.25 var(--ser);letter-spacing:.035em}
 .tableName:before,.tableName:after{content:"✦";color:var(--gilt);font-size:.62em;margin-inline:.45em;vertical-align:middle}
-.worldTables b{font:700 16cqi/1.16 Georgia,serif;white-space:nowrap;color:#ffe19c;text-shadow:0 2px #102b40}
+.worldTables b{font:700 16cqi/1.16 var(--type);white-space:nowrap;color:#ffe19c;text-shadow:0 2px #102b40}
 .worldTables small{width:89%;color:#f7f9fc;font-size:8.35cqi;line-height:1.4;min-height:3.06em;margin:1.7cqi 0 3.3cqi;text-wrap:balance;align-content:center}
 .worldTables strong{display:inline-flex;align-items:center;justify-content:center;border-radius:.3em;min-width:78%;padding:.04em .35em .1em;gap:.42em;margin-top:.13em;
  color:#003e32;background:#89f6bc;box-shadow:inset 0 0 0 1px #cefddcaa,0 2px 2px #10283b59}
@@ -3858,7 +3873,7 @@ dialog:has(#album) .body{padding:.82em 1.05em}
 }
 .promotion h2:after{scale:-1 1;margin-left:-.14em}
 .promotionText{top:76%}
-.promotionName{display:grid;place-items:center;font:900 3.05em/1.2 Georgia,"DFKai-SB","KaiTi",serif;letter-spacing:.065em;filter:drop-shadow(0 .045em #97581e) drop-shadow(0 .07em .12em #03182c)}
+.promotionName{display:grid;place-items:center;font:900 3.05em/1.2 var(--type);letter-spacing:.065em;filter:drop-shadow(0 .045em #97581e) drop-shadow(0 .07em .12em #03182c)}
 .promotionName>*{grid-area:1/1;background:linear-gradient(#fff6bf,#fffde7 34%,#ffde83 65%,#ecaa3f);background-clip:text;color:transparent}
 .promotionFacts{
  margin-top:.58em;display:flex;justify-content:center;gap:.6em;
@@ -3920,7 +3935,6 @@ dialog:has(#album) .body{padding:.82em 1.05em}
 /* Golden Tide · common fittings, title, two harbours and the captain's log.
    Screen layout, scrolling and hit areas still belong to their original components. */
 :root {
-  --type:Georgia,"Noto Serif CJK TC","Songti TC","PMingLiU","Microsoft JhengHei",serif;
   --navy:#103c32;--cream:#fff4da;--brass:#bd8d45;
   --coast:var(--privateer-moonport);
   --vellum:radial-gradient(ellipse at 44% 10%,#fffdf4,#fbf1da 84%,#f0dfbb);
@@ -4577,7 +4591,6 @@ body {
 body:has(#main :is(.battle,.outcome,.callPrompt)) {
   --cream:#fff4da;
   --brass:#ffdb91;
-  --type:Georgia,"Noto Serif CJK TC","Songti TC","PMingLiU","Microsoft JhengHei",serif;
   --rim:linear-gradient(122deg,#8e5220 0%,#ffe5a0 13%,#b47835 27%,#f3cb79 55%,#8e5521 75%,#ffecac 95%,#a16726);
   --panel:radial-gradient(ellipse at 34% -15%,#21473e,#102c27 54%,#061b18);
   --button:linear-gradient(#345750,#17362f 41%,#071b19);
