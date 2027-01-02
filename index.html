@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant-TW">
-<head><meta charset="utf-8"><meta name="gt-release" content="1798884977317-a9591ac0d73390bbe505"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=contain"><meta name="theme-color" content="#000000">
+<head><meta charset="utf-8"><meta name="gt-release" content="1798890175114-2c243ba15d8fcbf9aeb4"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=contain"><meta name="theme-color" content="#000000">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-src http://127.0.0.1:4282">
 <title>【正式版】水手牌 · Sailor Cards: Golden Tide</title>
 <link rel="preload" as="image" href="privateer-title-sea.webp" fetchpriority="high">
@@ -583,11 +583,11 @@ button.extend span{display:block;font-size:.94em;font-variant-numeric:tabular-nu
  font:700 .88em/1.32 var(--font);background:#064751;color:#ffe598;box-shadow:0 1px 2px #102d40
 }
 .tile:has(.cooldown) .permanentCount{bottom:1.75em}
-.tile.chosen .paper{box-shadow:0 0 0 3px #ffb624,0 0 0 5px #704615,0 6px 12px #26323d69}
+body .tile.chosen .paper{border-color:#0754bd;box-shadow:0 0 0 1px #baf5ff,0 0 0 4px #008cff,0 0 13px 3px #00c8ff99}
 .tile.chosen{transform:translateY(-4%);z-index:2}
 .tile.chosen:hover{transform:translateY(-6%)}
 .tile em:not(:empty){position:absolute;right:-.16em;top:-.22em;min-width:1.72em;font:700 .88em/1.6 var(--font);padding:0 .31em;border-radius:20px;background:#174c68;color:#fffdf5;border:1px solid white}
-.tile.chosen em{background:#ffca47;color:#472a13;border-color:#873918}
+.tile.chosen em:not(:empty){background:linear-gradient(#0874df,#003a9c);color:white;border-color:#baf5ff;box-shadow:0 1px 3px #00265699}
 .tile:disabled{opacity:1;filter:none}
 .tile:disabled .paper{filter:grayscale(1);opacity:.58}
 .tile:disabled:before{content:"";position:absolute;inset:0;background:#64829a;border-radius:6%}
@@ -3840,8 +3840,6 @@ body:has(#main :is(.battle,.outcome,.callPrompt)) {
   .deckgrid :is([data-cmd="row:1"],[data-cmd="row:3"]) {color:#ac1625}
   .deckgrid .suitmark[aria-pressed=true] {background:#ffc955;box-shadow:0 0 0 2px #fff5ac,0 0 12px #ffa820}
   .deckgrid .suitmark:enabled:hover {filter:brightness(1.1)}
-  .tile.chosen .paper {box-shadow:0 0 0 2px #fff3bf,0 0 0 4px #f0a427,0 3px 9px #241308}
-  .tile.chosen em:not(:empty) {border-color:#85511e;color:#492602;background:linear-gradient(#fff9cf,#edb645)}
   .tile.lessonTarget:not(.chosen) .paper {box-shadow:0 0 0 3px #ffeb18,0 0 0 4px #e8790e,0 0 13px #ff782ca1}
   #preview,#preview b,#preview:hover:enabled {color:var(--cream);background:none}
   #preview:hover:enabled b {color:#ffdf96}
